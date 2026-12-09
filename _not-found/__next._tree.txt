@@ -1,4 +1,4 @@
-:HL["/ivans-collision/_next/static/chunks/1cn-gxbbq5jx5.css","style"]
+:HL["/ivans-collision/_next/static/chunks/1u28e8hp-zxfv.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"umyM8PgN8dB9bCWP842Vn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"yTpY_EWhsg8PcK62lXey1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
