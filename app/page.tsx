@@ -180,7 +180,7 @@ export default function Home() {
     <div className="min-h-screen bg-obsidian pb-24 text-steel md:pb-0">
       {/* ======================= STICKY HEADER ======================= */}
       <header className="sticky top-0 z-50 border-b border-line bg-obsidian/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
           <a href="#top" className="flex shrink-0 items-center gap-2" aria-label="Ivan's Collision Center — back to top">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-crimson text-white">
               <Wrench className="h-4.5 w-4.5" strokeWidth={2} />
@@ -197,9 +197,9 @@ export default function Home() {
           </nav>
           <a
             href={PHONE_TEL}
-            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-crimson px-3.5 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_-8px_rgba(220,38,38,0.8)] transition-colors hover:bg-crimson-deep"
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-crimson px-3 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_-8px_rgba(220,38,38,0.8)] transition-colors hover:bg-crimson-deep md:px-3.5"
           >
-            <Phone className="h-4 w-4" />
+            <Phone className="hidden h-4 w-4 md:block" />
             Call Now
           </a>
         </div>
