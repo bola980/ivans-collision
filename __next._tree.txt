@@ -2,4 +2,4 @@
 :HL["/ivans-collision/_next/static/media/2b81eeca71e9850c-s.p.3vm0tq4e-zz_5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ivans-collision/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"IQrxiU3R6cpveqEj1ZwvL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"uCoOtZLW0dQimXqJLJkSk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
