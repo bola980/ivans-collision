@@ -36,11 +36,13 @@ const IG_URL = "https://instagram.com/ivan.collision.center";
 
 /* Self-hosted Unsplash images (verified HTTP 200 + visually confirmed
    dark/moody). They live in public/images/ so they load from the same
-   origin — no external CDN dependency, no broken-image risk. */
-const HERO_IMG = "/images/hero.jpg";
-const HANDS_IMG = "/images/hands.jpg";
-const ENGINE_IMG = "/images/engine.jpg";
-const PORSCHE_IMG = "/images/porsche.jpg";
+   origin — no external CDN dependency, no broken-image risk.
+   Relative paths (no leading slash) so they resolve on BOTH the Vercel
+   root deployment and the GitHub Pages /ivans-collision/ subpath. */
+const HERO_IMG = "images/hero.jpg";
+const HANDS_IMG = "images/hands.jpg";
+const ENGINE_IMG = "images/engine.jpg";
+const PORSCHE_IMG = "images/porsche.jpg";
 
 const SERVICES = [
   {
