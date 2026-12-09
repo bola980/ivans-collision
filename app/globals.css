@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* IVAN'S COLLISION CENTER — dark-luxury automotive theme.
+/* IVAN'S COLLISION CENTER: dark-luxury automotive theme.
    Deep Obsidian page, Elevated Carbon cards, Pure White headlines,
    Muted Steel body, Precision Crimson accent. */
 
@@ -15,7 +15,7 @@
   --color-pure: #fafafa;
   --color-line: rgba(255, 255, 255, 0.08);
 
-  --font-display: var(--font-syne), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-jakarta), "Inter", system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --animate-marquee: marquee 28s linear infinite;
@@ -61,7 +61,7 @@ h4 {
   color: #fafafa;
   line-height: 1.05;
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 p {

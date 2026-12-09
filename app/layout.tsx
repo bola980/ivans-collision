@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Syne } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["700", "800"],
-  variable: "--font-syne",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -17,13 +17,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Ivan's Collision Center — Framingham, MA | Collision & Paint Specialists",
+  title: "Ivan's Collision Center | Framingham, MA Collision Repair and Auto Paint",
   description:
-    "Framingham's 4.9★ rated collision & paint specialists since 2017. Send photos from your phone for a fast estimate — we handle the insurance, you get factory-perfect results. Call (508) 251-2302.",
+    "Collision repair and auto paint in Framingham, MA since 2017. Send photos from your phone for a fast estimate. We work directly with your insurance company. Call (508) 251-2302.",
   openGraph: {
-    title: "Ivan's Collision Center — Back to Factory Perfection",
+    title: "Ivan's Collision Center | Framingham Collision Repair and Auto Paint",
     description:
-      "Framingham's 4.9★ rated collision & paint specialists. Send photos from your phone and let us handle the rest.",
+      "Framingham collision repair and auto paint since 2017. Send photos from your phone for a fast estimate.",
     type: "website",
   },
 };
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${syne.variable} ${inter.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${inter.variable}`}>
       <body className="bg-obsidian text-steel font-sans antialiased overflow-x-hidden">
         {children}
       </body>

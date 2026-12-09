@@ -23,7 +23,7 @@ import {
 import EstimateWizard from "@/components/EstimateWizard";
 
 /* ------------------------------------------------------------------ */
-/* Verified business data — Ivan's Collision Center, Framingham, MA   */
+/* Verified business data: Ivan's Collision Center, Framingham, MA   */
 /* ------------------------------------------------------------------ */
 const PHONE_TEL = "tel:+15082512302";
 const PHONE_DISPLAY = "(508) 251-2302";
@@ -36,29 +36,29 @@ const IG_URL = "https://instagram.com/ivan.collision.center";
 
 /* Self-hosted Unsplash images (verified HTTP 200 + visually confirmed
    dark/moody). They live in public/images/ so they load from the same
-   origin — no external CDN dependency, no broken-image risk.
+   origin: no external CDN dependency, no broken-image risk.
    Relative paths (no leading slash) so they resolve on BOTH the Vercel
    root deployment and the GitHub Pages /ivans-collision/ subpath. */
 const HERO_IMG = "images/hero.jpg";
-const HANDS_IMG = "images/hands.jpg";
-const ENGINE_IMG = "images/engine.jpg";
+const PAINT_BOOTH_IMG = "images/paint-booth.jpg";
+const CLEAR_COAT_IMG = "images/clear-coat.jpg";
 const PORSCHE_IMG = "images/porsche.jpg";
 
 const SERVICES = [
   {
     icon: Wrench,
     title: "Collision & Auto Body Repair",
-    copy: "Structural & panel restoration to factory specs.",
+    copy: "Structural and panel repair back to factory specs.",
   },
   {
     icon: ShieldCheck,
     title: "Insurance Claim Handling",
-    copy: "We work directly with all major insurance carriers so you don't have to fight adjusters.",
+    copy: "We work directly with your insurance company so you do not have to fight adjusters.",
   },
   {
     icon: Paintbrush,
     title: "Factory-Match Paint & Refinishing",
-    copy: "Computerized color matching and precision clear-coat finish.",
+    copy: "Computerized color matching and a precision clear-coat finish.",
   },
   {
     icon: Camera,
@@ -68,36 +68,36 @@ const SERVICES = [
   {
     icon: Truck,
     title: "Towing Assistance & Live Repair Updates",
-    copy: "Door-to-shop towing coordination and transparent status updates at every stage.",
+    copy: "Door-to-shop towing coordination and status updates at every stage.",
   },
   {
     icon: Sparkles,
     title: "Auto Detailing & Restoration",
-    copy: "Final post-repair polish so your car leaves looking showroom-ready.",
+    copy: "A final post-repair polish so your car leaves looking its best.",
   },
 ];
 
 const HOW_STEPS = [
   {
     n: "01",
-    title: "Send Photos",
-    copy: "Snap a few photos of the damage from your phone and send them in. No visit, no waiting room.",
+    title: "Send Your Photos",
+    copy: "Snap a few pictures of the damage on your phone and send them through our form below.",
   },
   {
     n: "02",
-    title: "We Handle Insurance",
-    copy: "We work directly with every major carrier, handle the adjuster, and keep you updated at every stage.",
+    title: "We Deal With Insurance",
+    copy: "Give us your claim number. We send the estimate, handle adjuster supplements, and keep you updated.",
   },
   {
     n: "03",
-    title: "Factory-Match Delivery",
-    copy: "Computerized color matching and a precision clear-coat finish. Your car leaves looking showroom-ready.",
+    title: "Repair & Color Match",
+    copy: "We fix the bodywork, match your factory paint code in-house, and call you when your keys are ready.",
   },
 ];
 
 const HOURS = [
-  { days: "Monday – Friday", time: "8:00 AM – 6:00 PM" },
-  { days: "Saturday", time: "8:00 AM – 12:00 PM" },
+  { days: "Monday - Friday", time: "8:00 AM - 6:00 PM" },
+  { days: "Saturday", time: "8:00 AM - 12:00 PM" },
   { days: "Sunday", time: "Closed" },
 ];
 
@@ -157,6 +157,7 @@ function Stars({ className = "h-4 w-4" }: { className?: string }) {
 
 export default function Home() {
   const [showBar, setShowBar] = useState(false);
+  const [estimateVisible, setEstimateVisible] = useState(false);
   const [openNow, setOpenNow] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -164,6 +165,20 @@ export default function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  /* Smart-hide the sticky mobile bar while the estimate wizard (or its
+     confirmation card) is on screen, so it never covers the wizard's
+     Continue button or doubles the red Call Ivan's Now button. */
+  useEffect(() => {
+    const el = document.getElementById("estimate");
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setEstimateVisible(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
   }, []);
 
   useEffect(() => {
@@ -181,7 +196,7 @@ export default function Home() {
       {/* ======================= STICKY HEADER ======================= */}
       <header className="sticky top-0 z-50 border-b border-line bg-obsidian/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
-          <a href="#top" className="flex shrink-0 items-center gap-2" aria-label="Ivan's Collision Center — back to top">
+          <a href="#top" className="flex shrink-0 items-center gap-2" aria-label="Ivan's Collision Center: back to top">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-crimson text-white">
               <Wrench className="h-4.5 w-4.5" strokeWidth={2} />
             </span>
@@ -228,15 +243,12 @@ export default function Home() {
               FRAMINGHAM, MA • EST. 2017
             </span>
             <h1 className="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.06] text-pure sm:text-6xl">
-              Back to Factory
-              <br className="sm:hidden" /> Perfection.
-              <br />
-              <span className="text-crimson">Zero Insurance
-              <br className="sm:hidden" /> Stress.</span>
+              Framingham <span className="text-crimson">Collision Repair</span> &amp; Auto Paint.
             </h1>
             <p className="mt-4 max-w-md text-base leading-relaxed text-zinc-300">
-              Framingham&apos;s 4.9★ rated collision &amp; paint specialists. Send
-              photos from your phone and let us handle the rest.
+              Had an accident? Send photos from your phone for a fast estimate.
+              Under Massachusetts law, you have the right to choose your own
+              body shop, and we work directly with your insurance company.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -281,26 +293,22 @@ export default function Home() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             eyebrow="How it works"
-            title={
-              <>
-                From accident <span className="text-crimson">to keys</span> in three steps.
-              </>
-            }
-            sub="No waiting rooms, no adjuster fights, no guesswork. This is how a repair should feel."
+            title="How we get you back on the road"
+            sub="Three straightforward steps from first photo to pickup."
           />
 
           <Reveal delay={0.1} className="mt-8">
             <div className="relative overflow-hidden rounded-2xl border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={HANDS_IMG}
-                alt="A technician's hands doing precision bodywork"
+                src={PAINT_BOOTH_IMG}
+                alt="A technician spray-painting a car hood inside the paint booth"
                 className="h-52 w-full object-cover sm:h-64"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent" />
               <p className="absolute bottom-4 left-4 right-4 font-display text-lg font-bold text-pure">
-                Factory-match paint, done in-house by people who care.
+                In-house color matching and clear-coat refinishing.
               </p>
             </div>
           </Reveal>
@@ -329,12 +337,8 @@ export default function Home() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             eyebrow="What we do"
-            title={
-              <>
-                Collision, paint &amp; care — <span className="text-crimson">all under one roof.</span>
-              </>
-            }
-            sub="Led by Ivan Contreras. Serving Framingham & MetroWest since 2017 — 9+ years of factory-spec work."
+            title="Collision, paint, and bodywork in Framingham."
+            sub="Run by Ivan Contreras since 2017. Registered Massachusetts auto body shop handling all makes, models, and insurance claims."
           />
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -360,8 +364,8 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-2xl border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={ENGINE_IMG}
-                alt="Precision mechanical craftsmanship under the hood"
+                src={CLEAR_COAT_IMG}
+                alt="Machine polishing a glossy black car after paintwork"
                 className="h-44 w-full object-cover sm:h-52"
                 loading="lazy"
               />
@@ -371,9 +375,26 @@ export default function Home() {
                   Computerized color matching.
                 </p>
                 <p className="mt-1 max-w-sm text-sm text-zinc-300">
-                  Precision clear-coat finish — your paint leaves indistinguishable from factory.
+                  A precision clear-coat finish, matched to your factory paint code.
                 </p>
               </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ======================= MA RIGHT TO CHOOSE ======================= */}
+      <section className="px-5">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="flex items-start gap-3 rounded-2xl border border-crimson/30 bg-crimson/10 p-5">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-crimson" />
+              <p className="text-sm leading-relaxed text-pure">
+                <span className="font-bold">Know Your MA Rights:</span>{" "}
+                Insurance companies cannot force you to use their preferred
+                shop. Tell your adjuster you chose Ivan&apos;s Collision Center
+                in Framingham, and we handle the rest.
+              </p>
             </div>
           </Reveal>
         </div>
@@ -384,12 +405,8 @@ export default function Home() {
         <div className="mx-auto max-w-2xl">
           <SectionHead
             eyebrow="Instant estimate"
-            title={
-              <>
-                Get your number in <span className="text-crimson">three taps.</span>
-              </>
-            }
-            sub="Tell us the vehicle and the damage, add photos if you have them, and we'll call you back with a fast estimate."
+            title="Get a photo estimate."
+            sub="Tell us the vehicle and the damage, add photos if you have them, and we will call you back with a fast estimate."
           />
           <Reveal delay={0.1} className="mt-8">
             <EstimateWizard />
@@ -403,11 +420,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHead
               eyebrow="Verified reviews"
-              title={
-                <>
-                  Framingham <span className="text-crimson">trusts Ivan&apos;s.</span>
-                </>
-              }
+              title="What Framingham owners say."
             />
             <Reveal delay={0.1}>
               <div className="flex items-center gap-3 rounded-full border border-line bg-carbon px-4 py-2.5">
@@ -453,8 +466,8 @@ export default function Home() {
                   Clear communication &amp; live updates
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-steel">
-                  Owners consistently praise the team for keeping them in the loop at
-                  every stage of the repair — no chasing, no guessing.
+                  Owners say the shop keeps them updated at every stage of the
+                  repair. You always know where your car stands.
                 </p>
               </div>
             </Reveal>
@@ -470,8 +483,8 @@ export default function Home() {
                   Meticulous paint &amp; bodywork
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-steel">
-                  Review after review calls out the factory-match finish — panels and
-                  paint that look like they just left the line.
+                  Owners keep mentioning the same thing: the paint matches and the
+                  panels fit right.
                 </p>
               </div>
             </Reveal>
@@ -484,7 +497,7 @@ export default function Home() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={PORSCHE_IMG}
-          alt="A freshly finished car at dusk, back to factory perfection"
+          alt="A freshly finished car at dusk"
           className="absolute inset-0 h-full w-full object-cover"
           loading="lazy"
         />
@@ -493,10 +506,10 @@ export default function Home() {
         <div className="relative z-10 mx-auto max-w-2xl text-center">
           <Reveal>
             <h2 className="font-display text-3xl font-extrabold leading-[1.08] text-pure sm:text-4xl">
-              Your car, back to <span className="text-crimson">factory perfection.</span>
+              Need an estimate <span className="text-crimson">today?</span>
             </h2>
             <p className="mx-auto mt-3 max-w-md text-base text-zinc-300">
-              Send photos now or call the shop — either way, the insurance stress is ours, not yours.
+              Upload photos in under two minutes or call the shop directly.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
               <a
@@ -530,11 +543,11 @@ export default function Home() {
                 </h2>
                 <p className="mt-2 flex items-start gap-2 text-sm text-steel">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-crimson" />
-                  {ADDRESS} — MA Registered Auto Body Shop
+                  {ADDRESS} · MA Registered Auto Body Shop
                 </p>
                 <div className="mt-5 overflow-hidden rounded-2xl border border-line">
                   <iframe
-                    title={`Map — ${ADDRESS}`}
+                    title={`Map: ${ADDRESS}`}
                     src={MAPS_EMBED}
                     className="h-56 w-full border-0"
                     loading="lazy"
@@ -642,7 +655,7 @@ export default function Home() {
 
       {/* ======================= STICKY MOBILE BOTTOM BAR ======================= */}
       <AnimatePresence>
-        {showBar && (
+        {showBar && !estimateVisible && (
           <motion.div
             initial={{ y: 90 }}
             animate={{ y: 0 }}

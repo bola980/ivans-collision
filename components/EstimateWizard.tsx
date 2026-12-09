@@ -47,7 +47,7 @@ const CLAIM_TYPES = [
   {
     id: "Out-of-Pocket",
     label: "Out-of-Pocket",
-    desc: "You pay — no claim paperwork",
+    desc: "You pay out of pocket.",
     icon: Wallet,
   },
 ] as const;
@@ -309,7 +309,7 @@ export default function EstimateWizard() {
                 Claim &amp; photos
               </h3>
               <p className="mt-1 text-sm text-steel">
-                How are you paying — and show us the damage.
+                How are you paying? Add photos of the damage if you can.
               </p>
 
               <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.18em] text-steel-dim">
@@ -429,7 +429,7 @@ export default function EstimateWizard() {
                 Where do we send it?
               </h3>
               <p className="mt-1 text-sm text-steel">
-                We&apos;ll call you back with your estimate — usually within the hour.
+                We will call you back with your estimate, usually within the hour.
               </p>
 
               <div className="mt-5 space-y-4">
@@ -506,7 +506,7 @@ export default function EstimateWizard() {
                 </button>
               </div>
               <p className="mt-3 text-center text-xs text-steel-dim">
-                No spam, no obligation. Your photos stay on your phone until you send them.
+                Your photos stay on your phone until you send them. We only use your number to call about the estimate.
               </p>
             </motion.div>
           )}
@@ -534,12 +534,12 @@ export default function EstimateWizard() {
               <p className="mx-auto mt-2 max-w-sm text-sm text-steel">
                 Thanks, {name.trim().split(" ")[0]}. Ivan&apos;s team will call you at{" "}
                 <span className="font-semibold text-pure">{phone}</span> with your
-                estimate — usually within the hour during shop hours.
+                estimate, usually within the hour during shop hours.
               </p>
 
               <div className="mt-6 overflow-hidden rounded-xl border border-line bg-obsidian text-left">
                 {[
-                  ["Vehicle", vehicle ?? "—"],
+                  ["Vehicle", vehicle ?? "Not set"],
                   ["Damage zones", zones.join(", ")],
                   ["Payment", claim],
                   ["Photos", photos.length > 0 ? `${photos.length} photo${photos.length > 1 ? "s" : ""} attached` : "None attached"],
@@ -567,7 +567,7 @@ export default function EstimateWizard() {
                 Call Ivan&apos;s Now: {PHONE_DISPLAY}
               </a>
               <p className="mt-2 text-xs text-steel-dim">
-                Urgent towing? Call now — we coordinate door-to-shop towing.
+                Urgent towing? Call now. We coordinate door-to-shop towing.
               </p>
 
               <button
@@ -578,7 +578,7 @@ export default function EstimateWizard() {
                 <RotateCcw className="h-4 w-4" /> Start a new estimate
               </button>
               <span className="mt-4 flex items-center justify-center gap-1.5 text-xs text-steel-dim">
-                <Camera className="h-3.5 w-3.5" /> Your photos were previewed locally only — nothing was uploaded to a server.
+                <Camera className="h-3.5 w-3.5" /> Your photos were previewed locally only. Nothing was uploaded to a server.
               </span>
             </motion.div>
           )}
