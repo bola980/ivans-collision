@@ -43,6 +43,11 @@ const HERO_IMG = "images/hero.jpg";
 const PAINT_BOOTH_IMG = "images/paint-booth.jpg";
 const CLEAR_COAT_IMG = "images/clear-coat.jpg";
 const PORSCHE_IMG = "images/porsche.jpg";
+/* Real shop logo: the red/white IC monogram from Ivan's own Instagram
+   profile (@ivan.collision.center). Background removed to transparent;
+   the black of the original mark is reversed to white so it stays crisp
+   on the dark header/footer. Self-hosted, same as the other images. */
+const LOGO_IMG = "images/logo.png";
 
 const SERVICES = [
   {
@@ -197,9 +202,13 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-line bg-obsidian/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
           <a href="#top" className="flex shrink-0 items-center gap-2" aria-label="Ivan's Collision Center: back to top">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-crimson text-white">
-              <Wrench className="h-4.5 w-4.5" strokeWidth={2} />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={LOGO_IMG}
+              alt="Ivan's Collision Center logo"
+              className="h-8 w-8 shrink-0"
+              loading="eager"
+            />
             <span className="font-display text-sm font-extrabold leading-none text-pure sm:text-lg">
               IVAN&apos;S <span className="text-crimson">COLLISION</span>
             </span>
@@ -640,9 +649,18 @@ export default function Home() {
           </div>
 
           <div className="mt-12 border-t border-line pt-6 text-center">
-            <p className="font-display text-base font-extrabold tracking-wide text-pure">
-              IVAN&apos;S <span className="text-crimson">COLLISION</span>
-            </p>
+            <div className="flex items-center justify-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={LOGO_IMG}
+                alt="Ivan's Collision Center logo"
+                className="h-7 w-7 shrink-0"
+                loading="lazy"
+              />
+              <p className="font-display text-base font-extrabold tracking-wide text-pure">
+                IVAN&apos;S <span className="text-crimson">COLLISION</span>
+              </p>
+            </div>
             <p className="mt-1 text-xs text-steel-dim">
               Led by Ivan Contreras · Serving Framingham &amp; MetroWest since 2017
             </p>
